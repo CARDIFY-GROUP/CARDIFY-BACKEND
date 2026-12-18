@@ -1,0 +1,180 @@
+# CARDIFY Backend
+
+The backend of **CARDIFY – Digital Business Card Generator**. It handles application logic, API requests, and communication with the database.
+
+## Project Overview
+
+CARDIFY helps people create, customize, manage, and share professional digital business cards.
+
+The backend is responsible for:
+- Receiving requests from the frontend.
+- Checking and validating submitted information.
+- Creating, reading, updating, and deleting card data.
+- Communicating with the database.
+- Sending responses to the frontend.
+- Handling errors safely.
+
+## Planned API Features
+
+The backend will provide API endpoints for features such as:
+
+- Create a digital business card.
+- Get one card or a list of cards.
+- Update card information.
+- Delete a card.
+- Retrieve available templates, if managed by the backend.
+- Support QR code or sharing features when implemented.
+
+> These are planned capabilities. Document only endpoints that have actually been implemented and tested.
+
+## Technology Stack
+
+- **JavaScript** – programming language
+- **Node.js** – JavaScript runtime
+- **Express.js** – backend web framework
+- **Database** – To be confirmed by the team
+- **Git and GitHub** – version control and teamwork
+
+Add the selected database and any additional libraries after the team confirms them.
+
+## Suggested Project Structure
+
+This is a suggested structure. Change it to match the actual files created by the team:
+
+```text
+cardify-backend/
+├── src/
+│   ├── config/
+│   │   └── database.js
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   └── app.js
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <BACKEND_REPOSITORY_URL>
+```
+
+Replace the placeholder with your team's backend GitHub URL.
+
+### 2. Open the project folder
+
+```bash
+cd cardify-backend
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root. Use `.env.example` as a guide when the team creates it.
+
+Example placeholders:
+
+```env
+PORT=5000
+DATABASE_URL=your_database_connection_string
+```
+
+Use the actual variable names and database configuration chosen by the team. Do not commit `.env` or share real passwords, API keys, or database credentials.
+
+### 5. Start the server
+
+Use the start command defined in `package.json`. For example, if the team configures a `dev` script:
+
+```bash
+npm run dev
+```
+
+If that script has not been added, check `package.json` and update this section with the correct command.
+
+## API Documentation
+
+Document each implemented endpoint here or link to the team's API documentation.
+
+For each endpoint, include:
+- HTTP method (GET, POST, PUT/PATCH, DELETE)
+- URL path
+- What the endpoint does
+- Required request data
+- Example response
+- Possible error responses
+
+Example format (not an implemented endpoint):
+
+| Method | Example path | Purpose |
+|---|---|---|
+| POST | `/api/cards` | Create a card |
+| GET | `/api/cards` | Get cards |
+| GET | `/api/cards/:id` | Get one card |
+| PUT | `/api/cards/:id` | Update a card |
+| DELETE | `/api/cards/:id` | Delete a card |
+
+Confirm the final paths and request formats with the team before using them in the frontend.
+
+## Testing
+
+Test API endpoints using an API testing tool such as Postman or Thunder Client.
+
+Before marking an endpoint as complete, check:
+- It returns the expected result.
+- It handles missing or invalid data.
+- It returns useful error responses.
+- It works with the database.
+- It does not expose private information.
+
+Add the team's actual test commands here when automated tests are configured.
+
+## Connecting to the Frontend
+
+The frontend sends HTTP requests to the backend API. The backend processes each request and returns a response, usually in JSON format.
+
+Make sure the frontend uses the correct API base URL and that the backend allows requests from the frontend origin when cross-origin access is needed.
+
+## Security Notes
+
+- Keep secrets in environment variables.
+- Never commit `.env`.
+- Validate data received from users.
+- Handle errors without exposing passwords or private server details.
+- Use appropriate access controls if user accounts are added.
+
+## Team Workflow
+
+1. Check your assigned task.
+2. Pull the latest changes before starting.
+3. Create a branch if required by the team.
+4. Keep routes, controllers, and database code organized.
+5. Test your API with Postman or Thunder Client.
+6. Use clear commit messages.
+7. Push your changes and create a Pull Request if the team uses code review.
+8. Coordinate API changes with the frontend team.
+
+## Development Status
+
+**Status: In Development**
+
+The backend is being developed step by step. Update this README as the database, API endpoints, setup commands, and features are finalized.
+
+## Team
+
+- **Project:** CARDIFY – Digital Business Card Generator
+- **Team Leader:** Veasna TOUCH (Kevin)
+- **Class:** WEP-C 2027 – Passerelles Numériques Cambodia
+- **Team Members:** Add team members' names here.

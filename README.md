@@ -64,7 +64,7 @@ cardify-backend/
 ### 1. Clone the repository
 
 ```bash
-git clone <BACKEND_REPOSITORY_URL>
+git clone <https://github.com/CARDIFY-GROUP/CARDIFY-BACKEND.git>
 ```
 
 Replace the placeholder with your team's backend GitHub URL.
@@ -177,4 +177,5 @@ The backend is being developed step by step. Update this README as the database,
 - **Project:** CARDIFY – Digital Business Card Generator
 - **Team Leader:** Veasna TOUCH (Kevin)
 - **Class:** WEP-C 2027 – Passerelles Numériques Cambodia
-- **Team Members:** Add team members' names here.
+- **Team Members:** Soklin CHORK (BACK-END)
+- **Team Members:** Sotheany HOU (FRONT-END)

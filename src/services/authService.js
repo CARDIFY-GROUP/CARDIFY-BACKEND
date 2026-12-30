@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 import authModel from '../models/authModel.js';
 
 const PASSWORD_SALT_ROUNDS = 10;
-const ACCESS_TOKEN_EXPIRES_IN = '1h';
+const ACCESS_TOKEN_EXPIRES_IN =
+  process.env.JWT_ACCESS_TOKEN_EXPIRES_IN || '7d';
 
 const createAccessToken = (user) => {
   if (!process.env.JWT_SECRET) {
@@ -16,6 +17,7 @@ const createAccessToken = (user) => {
     {
       userId: user.id,
       email: user.email,
+      role: user.role,
     },
     process.env.JWT_SECRET,
     { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
@@ -38,14 +40,18 @@ const authService = {
     }
 
     const passwordHash = await bcrypt.hash(password, PASSWORD_SALT_ROUNDS);
-    const user = await authModel.create({
+    const createdUser = await authModel.create({
       name,
       email,
       password: passwordHash,
     });
     return {
-      user,
-      accessToken: createAccessToken(user),
+      user: {
+        id: createdUser.id,
+        name: createdUser.name,
+        email: createdUser.email,
+      },
+      accessToken: createAccessToken(createdUser),
     };
   },
 

@@ -11,7 +11,7 @@ const authModel = {
 
   async findByEmail(email) {
     const [rows] = await pool.query(
-      'SELECT id, name, email, password FROM `user` WHERE email = ? LIMIT 1',
+      'SELECT id, name, email, password, role FROM `user` WHERE email = ? LIMIT 1',
       [email]
     );
     return rows[0] || null;
@@ -22,10 +22,16 @@ const authModel = {
       'INSERT INTO `user` (name, email, password) VALUES (?, ?, ?)',
       [name || null, email, password]
     );
+    const [rows] = await pool.query(
+      'SELECT id, name, email, role FROM `user` WHERE id = ? LIMIT 1',
+      [result.insertId]
+    );
+
     return {
       id: result.insertId,
       name: name || null,
       email,
+      role: rows[0]?.role,
     };
   },
 };

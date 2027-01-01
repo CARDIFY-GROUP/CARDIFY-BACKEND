@@ -16,6 +16,7 @@ const authMiddleware = (req, res, next) => {
     req.user = {
       id: payload.userId,
       email: payload.email,
+      role: payload.role,
     };
     return next();
   } catch (error) {
@@ -23,6 +24,16 @@ const authMiddleware = (req, res, next) => {
       message: 'Invalid or expired access token',
     });
   }
+};
+
+export const isAdmin = (req, res, next) => {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({
+      message: 'Forbidden',
+    });
+  }
+
+  return next();
 };
 
 export default authMiddleware;

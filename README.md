@@ -88,8 +88,15 @@ Create a `.env` file in the project root. Use `.env.example` as a guide when the
 Example placeholders:
 
 ```env
-PORT=5000
-DATABASE_URL=your_database_connection_string
+DB_PORT=3306
+DB_HOST=localhost
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=cardify
+PORT=4000
+FRONTEND_ORIGIN=http://localhost:3000
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_ACCESS_TOKEN_EXPIRES_IN=7d
 ```
 
 Use the actual variable names and database configuration chosen by the team. Do not commit `.env` or share real passwords, API keys, or database credentials.

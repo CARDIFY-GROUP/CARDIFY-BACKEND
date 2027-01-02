@@ -1,7 +1,7 @@
 
 import express from 'express';
 import cors from 'cors';
-import db from './config/database.js';
+import db, { verifyDatabaseConnection } from './config/database.js';
 import dotenv from 'dotenv';
 import authRoute from './routes/authRoute.js';
 import cardRoute from './routes/cardRoute.js';
@@ -37,11 +37,26 @@ app.use('/api', cardRoute);
 app.use('/api/admin', adminRoute);
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'CARDIFY API' });
+  db.query('SELECT 1')
+    .then(() => res.status(200).json({ status: 'ok', service: 'CARDIFY API' }))
+    .catch(() =>
+      res.status(503).json({ status: 'error', service: 'CARDIFY API' })
+    );
 });
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+let databaseReady = false;
+try {
+  await verifyDatabaseConnection();
+  databaseReady = true;
+} catch (error) {
+  console.error('Database connection failed:', error.message);
+  process.exitCode = 1;
+}
+
+if (databaseReady) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}

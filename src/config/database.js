@@ -14,12 +14,9 @@ const db = mysql.createPool({
       process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true'
 });
 
-try {
+export async function verifyDatabaseConnection() {
     const connection = await db.getConnection();
-    console.log('MySQL Connected Successfully!');
     connection.release();
-} catch (error) {
-    console.error('Database connection failed:', error.message);
 }
 
 export default db;

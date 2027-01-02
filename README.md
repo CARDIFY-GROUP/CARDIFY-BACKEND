@@ -100,17 +100,25 @@ JWT_SECRET=replace-with-a-long-random-secret
 JWT_ACCESS_TOKEN_EXPIRES_IN=7d
 ```
 
-Use the actual variable names and database configuration chosen by the team. Do not commit `.env` or share real passwords, API keys, or database credentials.
+Use a unique, long random `JWT_SECRET`. Set `FRONTEND_ORIGIN` to the exact deployed frontend origin (multiple comma-separated origins are supported). Keep `DB_ALLOW_PUBLIC_KEY_RETRIEVAL=false` unless your provider requires it; prefer TLS for database connections. Do not commit `.env` or share real credentials.
 
-### 5. Start the server
+### 5. Create the database schema
 
-Use the start command defined in `package.json`. For example, if the team configures a `dev` script:
+Run `database/schema.sql` against the production MySQL server. The backend checks the database connection before listening and exits with an error if it cannot connect.
+
+### 6. Start the server
+
+Run the start command defined in `package.json`:
 
 ```bash
-npm run dev
+npm start
 ```
 
-If that script has not been added, check `package.json` and update this section with the correct command.
+The `GET /` health endpoint returns HTTP 200 only while the database is reachable; otherwise it returns HTTP 503.
+
+### 7. Configure the frontend
+
+Set `window.CARDIFY_API_URL` in the frontend `config/config.js` to the deployed backend base URL, including `https://` and excluding `/api`. Configure CORS to allow the exact deployed frontend origin.
 
 ## API Documentation
 
@@ -137,6 +145,12 @@ Example format (not an implemented endpoint):
 Confirm the final paths and request formats with the team before using them in the frontend.
 
 ## Testing
+
+Run the backend unit tests:
+
+```bash
+npm test
+```
 
 Test API endpoints using an API testing tool such as Postman or Thunder Client.
 
@@ -173,6 +187,18 @@ Make sure the frontend uses the correct API base URL and that the backend allows
 6. Use clear commit messages.
 7. Push your changes and create a Pull Request if the team uses code review.
 8. Coordinate API changes with the frontend team.
+
+## Admin limitations
+
+The admin dashboard in the frontend currently uses browser `localStorage` and is a demo, not a production administration interface. The backend currently provides a protected `GET /api/admin/users` endpoint but does not provide production admin card-management endpoints. Do not rely on the frontend demo dashboard for privileged operations.
+
+To grant the backend admin role to a registered account, run this manually against the database using the intended account email:
+
+```sql
+UPDATE `user` SET `role` = 'admin' WHERE `email` = 'admin@example.com';
+```
+
+Only grant this role to trusted accounts.
 
 ## Development Status
 

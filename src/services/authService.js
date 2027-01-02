@@ -5,6 +5,9 @@ import authModel from '../models/authModel.js';
 const PASSWORD_SALT_ROUNDS = 10;
 const ACCESS_TOKEN_EXPIRES_IN =
   process.env.JWT_ACCESS_TOKEN_EXPIRES_IN || '7d';
+const normalizeEmail = (email) =>
+  typeof email === 'string' ? email.trim().toLowerCase() : '';
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 const createAccessToken = (user) => {
   if (!process.env.JWT_SECRET) {
@@ -26,13 +29,24 @@ const createAccessToken = (user) => {
 
 const authService = {
   async register({ name, email, password }) {
-    if (!email || !password) {
+    const normalizedEmail = normalizeEmail(email);
+    if (!normalizedEmail || typeof password !== 'string' || !password) {
       const error = new Error('Email and password are required');
       error.statusCode = 400;
       throw error;
     }
+    if (!isValidEmail(normalizedEmail)) {
+      const error = new Error('A valid email address is required');
+      error.statusCode = 400;
+      throw error;
+    }
+    if (password.length < 6) {
+      const error = new Error('Password must be at least 6 characters');
+      error.statusCode = 400;
+      throw error;
+    }
 
-    const existing = await authModel.findByEmail(email);
+    const existing = await authModel.findByEmail(normalizedEmail);
     if (existing) {
       const error = new Error('Email is already registered');
       error.statusCode = 409;
@@ -42,7 +56,7 @@ const authService = {
     const passwordHash = await bcrypt.hash(password, PASSWORD_SALT_ROUNDS);
     const createdUser = await authModel.create({
       name,
-      email,
+      email: normalizedEmail,
       password: passwordHash,
     });
     return {
@@ -57,13 +71,19 @@ const authService = {
   },
 
   async login({ email, password }) {
-    if (!email || !password) {
+    const normalizedEmail = normalizeEmail(email);
+    if (!normalizedEmail || typeof password !== 'string' || !password) {
       const error = new Error('Email and password are required');
       error.statusCode = 400;
       throw error;
     }
+    if (!isValidEmail(normalizedEmail)) {
+      const error = new Error('A valid email address is required');
+      error.statusCode = 400;
+      throw error;
+    }
 
-    const user = await authModel.findByEmail(email);
+    const user = await authModel.findByEmail(normalizedEmail);
     const passwordMatches =
       user && (await bcrypt.compare(password, user.password));
 

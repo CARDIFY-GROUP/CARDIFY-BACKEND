@@ -13,10 +13,21 @@ const app = express();
 
 app.use(
   cors({
-    origin:
-      process.env.FRONTEND_URL ||
-      process.env.FRONTEND_ORIGIN ||
-      'http://localhost:3000',
+    origin: (origin, callback) => {
+      const configuredOrigins = (
+        process.env.FRONTEND_URL ||
+        process.env.FRONTEND_ORIGIN ||
+        'http://localhost:3000'
+      )
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+      if (!origin || configuredOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error('Origin not allowed by CORS'));
+    },
     credentials: true,
   })
 );
@@ -26,7 +37,7 @@ app.use('/api', cardRoute);
 app.use('/api/admin', adminRoute);
 
 app.get('/', (req, res) => {
-  res.send('Welcome to CARDIFY API!');
+  res.json({ status: 'ok', service: 'CARDIFY API' });
 });
 
 const PORT = process.env.PORT || 4000;

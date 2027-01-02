@@ -50,6 +50,7 @@ const authService = {
         id: createdUser.id,
         name: createdUser.name,
         email: createdUser.email,
+        role: createdUser.role || 'user',
       },
       accessToken: createAccessToken(createdUser),
     };
@@ -77,6 +78,7 @@ const authService = {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role || 'user',
       },
       accessToken: createAccessToken(user),
     };

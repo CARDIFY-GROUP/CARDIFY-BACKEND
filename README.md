@@ -95,6 +95,7 @@ DB_PASSWORD=your_database_password
 DB_NAME=cardify
 PORT=4000
 FRONTEND_ORIGIN=http://localhost:3000
+DB_ALLOW_PUBLIC_KEY_RETRIEVAL=false
 JWT_SECRET=replace-with-a-long-random-secret
 JWT_ACCESS_TOKEN_EXPIRES_IN=7d
 ```
